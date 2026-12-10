@@ -140,7 +140,7 @@ details.more[open] summary::before{content:"−"}
 :root[data-theme=dark] .person a{color:var(--sky)}
 .site{font-size:14px;color:var(--muted);margin:12px 0 0}.site a{color:inherit}
 .ptable,.ptable>tbody,.ptable>tbody>tr,.ptable>tbody>tr>td{display:block;padding:0}
-.ptable>tfoot,#pfoot{display:none}
+.ptable>tfoot{display:none}
 .sigb{background:#06236d;color:#fff;border-radius:10px;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);align-items:center;padding:18px 0;font-family:Arial,Helvetica,sans-serif;line-height:1.3}
 .sigb .cu{display:grid;justify-items:center;gap:10px;padding:0 36px;font-weight:700;font-size:14px;align-self:stretch;align-content:center;border-right:1px solid rgba(255,255,255,.4)}
 .sigb .ph{width:46px;height:46px;border:1.5px solid #fff;border-radius:50%;display:grid;place-items:center}.sigb .ph svg{width:26px;height:26px}
@@ -168,14 +168,13 @@ body{background:#fff;color:#06236d}
 .kpis{grid-template-columns:repeat(3,1fr)}
 .ratio p,.pts small,.kpi span,.fine{color:#3d5275}
 .sec h2{break-after:avoid}
-.ptable{display:table;width:100%;border-collapse:collapse}.ptable>tbody{display:table-row-group}.ptable>tbody>tr{display:table-row}.ptable>tbody>tr>td{display:table-cell;padding:0}
-.ptable>tfoot{display:table-footer-group}.fspace{height:30mm}
-.sign{display:none!important}
-#pfoot{display:block!important;position:fixed;left:0;right:0;bottom:0}
-#pfoot .sigb{padding:3.2mm 0;border-radius:2mm}
-#pfoot .cu{padding:0 7mm;font-size:9.5px;gap:5px}#pfoot .ph{width:8.5mm;height:8.5mm}#pfoot .ph svg{width:5mm;height:5mm}
-#pfoot .pp{padding:0 5mm}#pfoot b{font-size:10.5px}#pfoot i{font-size:9.5px;margin-top:1px}
-#pfoot .pbs{gap:2.5mm;margin-top:2.2mm}#pfoot .pb{font-size:9px;padding:1.3mm 3.4mm;min-height:0;gap:5px;border-width:1px}#pfoot .pb svg{width:11px;height:10px}
+.sign{break-inside:avoid;page-break-inside:avoid;display:block;padding-top:6mm}
+.sign h2{display:none}
+.sigb{break-inside:avoid;page-break-inside:avoid}
+.sigb{padding:3.5mm 0;border-radius:2mm;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr)!important}
+.sigb .cu{padding:0 7mm;font-size:10px;gap:5px}.sigb .ph{width:9mm;height:9mm}.sigb .ph svg{width:5mm;height:5mm}
+.sigb .pp{padding:0 5mm}.sigb b{font-size:11px}.sigb i{font-size:10px;margin-top:1px}
+.sigb .pbs{gap:2.5mm;margin-top:2.4mm;flex-wrap:nowrap}.sigb .pb{font-size:9.5px;padding:1.4mm 3.6mm;min-height:0;gap:5px;border-width:1px}.sigb .pb svg{width:11px;height:10px}
 .sigb{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sign{break-inside:avoid}.people{grid-template-columns:1fr 1fr}.person{background:#fff;border-color:#cfd9e8}.person a{color:#1a5fd4!important}
 .fine{padding-bottom:0}
@@ -237,11 +236,10 @@ body{background:#fff;color:#06236d}
       <button class="back" id="edit">Edit my answers</button>
       <button class="back" id="reset">Start over and clear my data</button>
     </div>
-    <div class="sec sign"><h2>Talk to your Finance Doctor advisers</h2><div class="sigb"><div class="cu"><span class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="#fff" stroke-width="1.6"/></svg></span>Contact us</div><div class="pp"><b>Sailesh Kumar</b><i>Head of Investor Services</i><div class="pbs"><a class="pb" href="mailto:sailesh.mulleti@financedoctor.in"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 0h20v14H0z" fill="#fff"/><path d="M0 .5l10 7 10-7" fill="none" stroke="#06236d" stroke-width="2"/></svg>Email</a><a class="pb" href="https://api.whatsapp.com/send?phone=919949700435&amp;text=Hi%20Sailesh%2C%20I%20just%20checked%20my%20Financial%20Scorecard%20from%20your%20seminar%20and%20would%20like%20to%20discuss%20my%20report." target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8l-5 4v-4a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="#fff"/></svg>WhatsApp</a></div></div><div class="pp"><b>Sajid Ali Baig Mirza</b><i>Associate Relationship Manager</i><div class="pbs"><a class="pb" href="mailto:sajid.ali@financedoctor.in"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 0h20v14H0z" fill="#fff"/><path d="M0 .5l10 7 10-7" fill="none" stroke="#06236d" stroke-width="2"/></svg>Email</a><a class="pb" href="https://api.whatsapp.com/send?phone=918466982531&amp;text=Hi%20Sajid%2C%20I%20just%20checked%20my%20Financial%20Scorecard%20from%20your%20seminar%20and%20would%20like%20to%20discuss%20my%20report." target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8l-5 4v-4a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="#fff"/></svg>WhatsApp</a></div></div></div></div>
-    <p class="fine">This check-up is for education only and uses the figures you entered. For personalised advice, speak to a qualified financial planner at Finance Doctor.</p>
+<p class="fine">This check-up is for education only and uses the figures you entered. For personalised advice, speak to a qualified financial planner at Finance Doctor.</p>
+    <div class="sec sign"><h2>Talk to your Finance Doctor advisers</h2><div class="sigb"><div class="cu"><span class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="#fff" stroke-width="1.6"/></svg></span>Contact us</div><div class="pp"><b>Sailesh Kumar</b><i>Head of Investor Services</i><div class="pbs"><a class="pb" href="mailto:sailesh.mulleti@financedoctor.in"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 0h20v14H0z" fill="#fff"/><path d="M0 .5l10 7 10-7" fill="none" stroke="#06236d" stroke-width="2"/></svg>Email</a><a class="pb" href="https://wa.me/919949700435?text=Hi%20Sailesh%2C%20I%20just%20checked%20my%20Financial%20Scorecard%20from%20your%20seminar%20and%20would%20like%20to%20discuss%20my%20report." target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8l-5 4v-4a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="#fff"/></svg>WhatsApp</a></div></div><div class="pp"><b>Sajid Ali Baig Mirza</b><i>Associate Relationship Manager</i><div class="pbs"><a class="pb" href="mailto:sajid.ali@financedoctor.in"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 0h20v14H0z" fill="#fff"/><path d="M0 .5l10 7 10-7" fill="none" stroke="#06236d" stroke-width="2"/></svg>Email</a><a class="pb" href="https://wa.me/918466982531?text=Hi%20Sajid%2C%20I%20just%20checked%20my%20Financial%20Scorecard%20from%20your%20seminar%20and%20would%20like%20to%20discuss%20my%20report." target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8l-5 4v-4a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="#fff"/></svg>WhatsApp</a></div></div></div></div>
   </div>
 </td></tr></tbody><tfoot><tr><td><div class="fspace"></div></td></tr></tfoot></table>
-<div id="pfoot"><div class="sigb"><div class="cu"><span class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="#fff" stroke-width="1.6"/></svg></span>Contact us</div><div class="pp"><b>Sailesh Kumar</b><i>Head of Investor Services</i><div class="pbs"><a class="pb" href="mailto:sailesh.mulleti@financedoctor.in"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 0h20v14H0z" fill="#fff"/><path d="M0 .5l10 7 10-7" fill="none" stroke="#06236d" stroke-width="2"/></svg>Email</a><a class="pb" href="https://api.whatsapp.com/send?phone=919949700435&amp;text=Hi%20Sailesh%2C%20I%20just%20checked%20my%20Financial%20Scorecard%20from%20your%20seminar%20and%20would%20like%20to%20discuss%20my%20report." target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8l-5 4v-4a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="#fff"/></svg>WhatsApp</a></div></div><div class="pp"><b>Sajid Ali Baig Mirza</b><i>Associate Relationship Manager</i><div class="pbs"><a class="pb" href="mailto:sajid.ali@financedoctor.in"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 0h20v14H0z" fill="#fff"/><path d="M0 .5l10 7 10-7" fill="none" stroke="#06236d" stroke-width="2"/></svg>Email</a><a class="pb" href="https://api.whatsapp.com/send?phone=918466982531&amp;text=Hi%20Sajid%2C%20I%20just%20checked%20my%20Financial%20Scorecard%20from%20your%20seminar%20and%20would%20like%20to%20discuss%20my%20report." target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8l-5 4v-4a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="#fff"/></svg>WhatsApp</a></div></div></div></div>
 </section>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div>
@@ -377,6 +375,8 @@ $('reset').onclick=()=>{$('modal').hidden=false;$('mNo').focus()};
 $('mNo').onclick=()=>$('modal').hidden=true;
 $('mYes').onclick=()=>{try{localStorage.removeItem(KEY);localStorage.removeItem('fd_v3')}catch(e){}inputs.forEach(el=>fill(el,0));calc();$('modal').hidden=true;$('resume').hidden=true;show('intro');toast('All answers cleared.')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').hidden=true});
+window.addEventListener('beforeprint',()=>document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{a.dataset.h=a.href;a.href=a.href.split('?')[0]}));
+window.addEventListener('afterprint',()=>document.querySelectorAll('a[data-h]').forEach(a=>{a.href=a.dataset.h}));
 load();
 }
 </script>
