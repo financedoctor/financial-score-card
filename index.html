@@ -1,245 +1,328 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover"/>
-  <meta name="theme-color" content="#0b1829"/>
-  <meta name="apple-mobile-web-app-capable" content="yes"/>
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-  <title>Finance Doctor – Financial Scorecard</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1829">
+<title>Financial Scorecard</title>
+<meta name="claude:search" content="A mobile-first personal financial health scorecard in Indian rupees. You enter monthly income, expenses and EMIs, assets and liabilities in four short steps and get a score out of 100, a grade, key ratios such as savings rate, EMI burden and emergency fund cover, and suggested next steps. Navy and sky-blue design with a large score dial; works like a financial health check-up or wealth report card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday money tool from a trusted adviser: calm, clear, encouraging
+   IDEA a doctor's health check-up card: four vitals taken, then a report with a grade
+   PICTURE the live score dial, small in the top bar while filling, large on the report
+   COLOUR Finance Doctor navy ground, sky-blue accent, white cards; green/amber/red only for status
+   TYPE Playfair Display for titles and the score, Syne for everything else
+   LAYOUT phone first: one calm column, sticky top bar with dial, sticky bottom Next button */
+:root{color-scheme:light dark;
+--navy:#0b1829;--navy2:#13284a;--sky:#5bc8e8;--blue:#1a5fd4;
+--bg:light-dark(#eef3fa,#08111f);--card:light-dark(#ffffff,#112038);--line:light-dark(#d5dfee,#223a5e);
+--ink:light-dark(#0b1829,#eef4ff);--muted:light-dark(#53698c,#9db2d3);--field:light-dark(#f6f9fd,#0b1829);
+--ok:light-dark(#00875f,#2fd39c);--warn:light-dark(#b8650a,#f5b04a);--bad:light-dark(#c62a45,#ff7389);--info:light-dark(#1a5fd4,#7fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Syne,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,.big{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.01em;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+[hidden]{display:none!important}
 
-    html {
-      background: #0b1829;
-      -webkit-text-size-adjust: 100%;
-    }
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+.logo{background:var(--sky);color:#fff;border-radius:9px;padding:5px 9px 4px;line-height:1.05;font-weight:700;font-size:11px;letter-spacing:.06em;border:0;text-align:center}
+.logo small{display:block;font-size:7px;font-weight:500;opacity:.85;margin-top:2px}
+.steps{display:flex;gap:4px;flex:1}
+.steps button{flex:1;background:none;border:0;color:#9fb6d8;font-size:12px;padding:6px 0 4px;border-bottom:3px solid #2a426a;min-height:44px}
+.steps button.on{color:#fff;border-color:var(--sky);font-weight:700}
+.steps button.done{color:#cfe6f5;border-color:#3f86a3}
+.live{display:flex;align-items:center;gap:6px;font-size:12px;color:#cfe0f5}
+.live svg{width:38px;height:38px}
+.live{display:none}
+.top.intro .steps{visibility:hidden}
 
-    body {
-      font-family: 'Syne', sans-serif;
-      background: linear-gradient(145deg, #0b1829 0%, #122348 60%, #0d2240 100%);
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: max(2rem, env(safe-area-inset-top, 2rem)) max(1.25rem, env(safe-area-inset-right, 1.25rem)) max(2rem, env(safe-area-inset-bottom, 2rem)) max(1.25rem, env(safe-area-inset-left, 1.25rem));
-      gap: 0;
-      overflow-x: hidden;
-      position: relative;
-    }
+/* intro */
+.hero{background:var(--navy);color:#fff;padding:28px 0 36px;min-height:calc(100svh - 60px - env(safe-area-inset-top))}
+.hero h1{font-size:clamp(34px,9vw,46px);line-height:1.05;text-wrap:balance}
+.hero p{color:#b8c9e3;margin:14px 0 22px;max-width:34em}
+.vitals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 24px}
+.vital{background:var(--navy2);border-radius:14px;padding:14px}
+.vital b{display:block;color:#fff;font-size:15px}
+.vital span{font-size:13px;color:#9fb6d8}
+.vital i{font-style:normal;color:var(--sky);font-weight:700;font-size:13px}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--sky);color:var(--navy);font-weight:700;font-size:17px}
+.cta:active{transform:scale(.98)}
+.safe{font-size:13px;color:#9fb6d8;margin-top:14px;text-align:center}
+.resume{margin-top:10px;background:none;border:1px solid #3a5784;color:#fff}
 
-    /* Background glow */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 70% 50% at 50% 0%, rgba(26,95,212,.25), transparent),
-        radial-gradient(ellipse 40% 40% at 80% 80%, rgba(0,168,120,.1), transparent);
-      pointer-events: none;
-    }
+/* form */
+.panel{padding:22px 0 120px}
+.panel h2{font-size:32px;line-height:1.1}
+.lead{color:var(--muted);margin:6px 0 18px}
+.group{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.group h3{margin:0 0 4px;font-size:16px}
+.group .hint{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.f{margin-top:12px}
+.f label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+.inp{display:flex;align-items:center;background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:0 12px}
+.inp:focus-within{border-color:var(--sky)}
+.inp span{color:var(--muted);font-weight:600}
+.inp input{flex:1;border:0;background:none;color:var(--ink);font:600 17px/1 Syne,system-ui,sans-serif;padding:13px 8px;outline:0;font-variant-numeric:tabular-nums}
+.words{font-size:12.5px;color:var(--muted);margin-top:4px;min-height:0}
+details.more{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+details.more summary{color:var(--blue);font-weight:600;font-size:14px;min-height:36px;display:flex;align-items:center;list-style:none}
+:root[data-theme=dark] details.more summary{color:var(--sky)}
+details.more summary::before{content:"+";margin-right:8px;font-size:18px}
+details.more[open] summary::before{content:"−"}
+.sub{display:flex;justify-content:space-between;gap:12px;margin-top:14px;padding:11px 14px;border-radius:12px;background:var(--field);font-size:14px}
+.sub b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sub.key{background:var(--navy);color:#fff}
+.sub.key b{color:var(--sky)}
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.bottom .wrap{display:flex;gap:10px}
+.back{min-height:56px;padding:0 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.bottom .cta{flex:1}
 
-    /* Card */
-    .card {
-      background: rgba(255,255,255,.04);
-      border: 1px solid rgba(255,255,255,.1);
-      border-radius: 24px;
-      padding: clamp(1.75rem, 6vw, 3rem) clamp(1.5rem, 6vw, 3rem);
-      width: 100%;
-      max-width: 480px;
-      text-align: center;
-      -webkit-backdrop-filter: blur(20px);
-      backdrop-filter: blur(20px);
-      box-shadow: 0 40px 80px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.06) inset;
-      position: relative;
-      z-index: 1;
-    }
+/* report */
+.report-hero{background:var(--navy);color:#fff;padding:22px 0 26px;text-align:center}
+.dial{width:min(64vw,240px);aspect-ratio:1;margin:6px auto 10px;position:relative}
+.dial svg{width:100%;height:100%}
+.dial .num{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.dial .big{font-size:clamp(56px,16vw,76px);line-height:1}
+.dial small{color:#9fb6d8;font-size:14px}
+.grade{display:inline-block;font-weight:700;border-radius:99px;padding:4px 14px;font-size:15px}
+.report-hero h1{font-size:clamp(26px,7vw,34px);line-height:1.1;margin-top:10px;text-wrap:balance}
+.report-hero p{color:#b8c9e3;margin:6px auto 0;max-width:30em;font-size:15px}
+.sec{padding:22px 0 0}
+.sec h2{font-size:24px;margin-bottom:10px}
+.pts .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.pts .row:last-child{border:0}
+.pts .bar{grid-column:1/-1;height:8px;border-radius:9px;background:var(--field);overflow:hidden}
+.pts .bar i{display:block;height:100%;border-radius:9px}
+.pts b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pts small{grid-column:1/-1;color:var(--muted);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi span{display:block;font-size:13px;color:var(--muted)}
+.kpi b{font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ratio{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.ratio header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ratio h3{margin:0;font-size:16px}
+.ratio .v{font-size:22px;font-weight:700;white-space:nowrap}
+.pill{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;margin:6px 0 4px}
+.ratio p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.info{color:var(--info)}
+.pill.ok{background:color-mix(in srgb,var(--ok) 14%,transparent)}.pill.warn{background:color-mix(in srgb,var(--warn) 16%,transparent)}.pill.bad{background:color-mix(in srgb,var(--bad) 14%,transparent)}.pill.info{background:color-mix(in srgb,var(--info) 14%,transparent)}
+.todo{margin:0;padding:0;list-style:none;counter-reset:t}
+.todo li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px 50px;margin-bottom:10px;position:relative;counter-increment:t}
+.todo li::before{content:counter(t);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--sky);display:grid;place-content:center;font-weight:700;font-size:14px}
+.notice{background:color-mix(in srgb,var(--warn) 14%,var(--card));border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);border-radius:14px;padding:12px 14px;margin-top:18px;font-size:14px}
+.actions{display:grid;gap:10px;margin:22px 0 10px}
+.actions .back{width:100%}
+.fine{font-size:13px;color:var(--muted);padding:6px 0 40px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:9}
 
-    /* Logo */
-    .logo {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      background: #5bc8e8;
-      border-radius: 12px;
-      padding: .55rem 1.2rem .45rem;
-      box-shadow: 0 4px 24px rgba(91,200,232,.35);
-      margin-bottom: 1.75rem;
-      line-height: 1;
-      user-select: none;
-    }
-    .logo-main {
-      font-weight: 700;
-      font-size: clamp(.8rem, 3vw, 1rem);
-      color: #fff;
-      letter-spacing: .07em;
-      text-transform: uppercase;
-      line-height: 1.15;
-    }
-    .logo-estd {
-      font-size: clamp(.42rem, 1.5vw, .52rem);
-      color: rgba(255,255,255,.8);
-      letter-spacing: .09em;
-      margin-top: .18rem;
-    }
-
-    /* Headline */
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.5rem, 6vw, 2.1rem);
-      color: #fff;
-      line-height: 1.2;
-      margin-bottom: .75rem;
-    }
-    h1 em { color: #5bc8e8; font-style: italic; }
-
-    .tagline {
-      color: rgba(139,163,196,.85);
-      font-size: clamp(.82rem, 3vw, .95rem);
-      line-height: 1.7;
-      margin-bottom: 2rem;
-    }
-
-    /* Trust pills */
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .5rem;
-      justify-content: center;
-      margin-bottom: 2rem;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: .35rem;
-      background: rgba(0,168,120,.12);
-      border: 1px solid rgba(0,168,120,.25);
-      border-radius: 20px;
-      padding: .3rem .75rem;
-      font-size: clamp(.7rem, 2.5vw, .78rem);
-      font-weight: 600;
-      color: #00c894;
-      white-space: nowrap;
-    }
-    .pill-dot {
-      width: 5px; height: 5px;
-      border-radius: 50%;
-      background: #00c894;
-      flex-shrink: 0;
-    }
-
-    /* CTA Button */
-    .cta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: .55rem;
-      background: linear-gradient(135deg, #1a5fd4, #1e7cff);
-      color: #fff;
-      padding: 0 2rem;
-      border-radius: 14px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: clamp(.9rem, 3.5vw, 1.05rem);
-      letter-spacing: .03em;
-      transition: all .22s cubic-bezier(.4,0,.2,1);
-      box-shadow: 0 8px 30px rgba(26,95,212,.45);
-      width: 100%;
-      min-height: 56px;
-      -webkit-user-select: none;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .cta:active { transform: scale(.97); box-shadow: 0 4px 16px rgba(26,95,212,.3); }
-    @media (hover: hover) { .cta:hover { background: linear-gradient(135deg, #1558b0, #1a6fd4); box-shadow: 0 12px 40px rgba(26,95,212,.55); } }
-
-    .cta-icon { font-size: 1.1rem; flex-shrink: 0; }
-
-    /* Divider */
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: .75rem;
-      margin: 1.25rem 0;
-      color: rgba(139,163,196,.4);
-      font-size: .72rem;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-    .divider::before, .divider::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: rgba(255,255,255,.08);
-    }
-
-    /* Feature list */
-    .features {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: .6rem;
-      margin-bottom: 1.5rem;
-    }
-    .feat {
-      background: rgba(255,255,255,.04);
-      border: 1px solid rgba(255,255,255,.07);
-      border-radius: 10px;
-      padding: .65rem .8rem;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: .2rem;
-    }
-    .feat-icon { font-size: 1.1rem; }
-    .feat-label {
-      font-size: clamp(.67rem, 2.2vw, .75rem);
-      font-weight: 700;
-      color: rgba(255,255,255,.85);
-      line-height: 1.3;
-    }
-    .feat-sub {
-      font-size: clamp(.6rem, 2vw, .68rem);
-      color: rgba(139,163,196,.6);
-      line-height: 1.3;
-    }
-
-    /* Footer note */
-    .note {
-      font-size: clamp(.68rem, 2.2vw, .78rem);
-      color: rgba(139,163,196,.5);
-      line-height: 1.6;
-      margin-top: 1.25rem;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * { transition-duration: .01ms !important; }
-    }
-  </style>
+/* dialog */
+.modal{position:fixed;inset:0;background:rgba(5,12,25,.7);z-index:10;display:grid;place-items:end center}
+.modal>div{background:var(--card);width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom))}
+.modal h3{margin:0 0 6px;font-size:18px}
+.modal p{margin:0 0 16px;color:var(--muted);font-size:15px}
+.modal .row2{display:flex;gap:10px}.modal .row2>*{flex:1}
+.danger{background:var(--bad);color:#fff}
+@media(min-width:600px){.modal{place-items:center}.modal>div{border-radius:20px}.vitals{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){#ring{transition:stroke-dashoffset .9s cubic-bezier(.3,.8,.3,1)}}
+</style>
 </head>
 <body>
-  <div class="card">
-    <div class="logo">
-      <span class="logo-main">FINANCE<br/>DOCTOR</span>
-      <span class="logo-estd">Estd. 2002</span>
+
+<header class="top intro" id="top">
+  <div class="wrap">
+    <button class="logo" id="home" aria-label="Back to start">FINANCE<br>DOCTOR<small>Estd. 2002</small></button>
+    <nav class="steps" id="steps" aria-label="Steps"></nav>
+    <div class="live" aria-live="polite"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#2a426a" stroke-width="5"/><circle id="miniRing" cx="20" cy="20" r="16" fill="none" stroke="#5bc8e8" stroke-width="5" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="100.5" transform="rotate(-90 20 20)"/><text id="miniNum" x="20" y="24.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Syne,sans-serif">0</text></svg></div>
+  </div>
+</header>
+
+<!-- INTRO -->
+<section id="v-intro">
+  <div class="hero"><div class="wrap">
+    <h1>How healthy are your finances?</h1>
+    <p>Take a five-minute check-up. Enter your monthly money and what you own and owe, and get your financial health score out of 100 with clear next steps.</p>
+    <div class="vitals" id="vitals"></div>
+    <button class="cta" id="start">Start my check-up</button>
+    <button class="cta resume" id="resume" hidden>See my last report</button>
+    <p class="safe">Your numbers stay on this phone. Nothing is sent to anyone. Rough figures are fine.</p>
+  </div></div>
+</section>
+
+<!-- FORM -->
+<main id="v-form" hidden><div class="wrap" id="panels"></div></main>
+<div class="bottom" id="bottom" hidden><div class="wrap">
+  <button class="back" id="prev">Back</button>
+  <button class="cta" id="next">Next</button>
+</div></div>
+
+<!-- REPORT -->
+<section id="v-report" hidden>
+  <div class="report-hero"><div class="wrap">
+    <div class="dial"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="none" stroke="#1d3459" stroke-width="16"/><circle id="ring" cx="100" cy="100" r="86" fill="none" stroke="#5bc8e8" stroke-width="16" stroke-linecap="round" stroke-dasharray="540.4" stroke-dashoffset="540.4" transform="rotate(-90 100 100)"/></svg>
+      <div class="num"><span class="big" id="scoreNum">0</span><small>out of 100</small></div></div>
+    <span class="grade" id="grade">Grade —</span>
+    <h1 id="verdict">Financial health report</h1>
+    <p id="verdictSub"></p>
+  </div></div>
+  <div class="wrap">
+    <div id="emptyNote" class="notice" hidden>You haven't entered any income yet, so this score isn't meaningful. Tap <b>Edit my answers</b> and fill in at least Step 1 and Step 2.</div>
+    <div class="sec"><h2>How your score adds up</h2><div class="group pts" id="pts"></div></div>
+    <div class="sec"><h2>Your key numbers</h2><div class="kpis" id="kpis"></div></div>
+    <div class="sec"><h2>Your ratios against healthy benchmarks</h2><div id="ratios"></div></div>
+    <div class="sec"><h2>What to work on first</h2><ol class="todo" id="todo"></ol></div>
+    <div class="actions">
+      <button class="cta" id="copy">Copy my summary</button>
+      <button class="back" id="edit">Edit my answers</button>
+      <button class="back" id="reset">Start over and clear my data</button>
     </div>
+    <p class="fine">This check-up is for education only and uses the figures you entered. For personalised advice, speak to a qualified financial planner at Finance Doctor.</p>
+  </div>
+</section>
 
-    <h1>Your Personal<br/><em>Financial Scorecard</em></h1>
-    <p class="tagline">A complete picture of your financial health — income, expenses, assets &amp; liabilities — all in one place.</p>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div>
+  <h3 id="mTitle">Clear all your answers?</h3>
+  <p>This removes every number you entered from this phone. It can't be undone.</p>
+  <div class="row2"><button class="back" id="mNo">Keep them</button><button class="cta danger" id="mYes">Clear</button></div>
+</div></div>
+<div class="toast" id="toast" hidden></div>
 
-    <div class="pills">
-      <span class="pill"><span class="pill-dot"></span>100% Offline</span>
-      <span class="pill"><span class="pill-dot"></span>Data stays on device</span>
-      <span class="pill"><span class="pill-dot"></span>Free forever</span>
-    </div>
+<script>
+{
+/* ── Sections and fields (ids unchanged from the original draft so saved data still loads) ── */
+const S=[
+ {name:'Income',title:'Monthly income',lead:'Average monthly amounts, in rupees. Leave anything that doesn\'t apply.',vital:'Income',vsub:'what comes in',groups:[
+  {h:'Money coming in',f:[['i_salary','Salary (gross)'],['i_bonus','Bonus (yearly ÷ 12)'],['i_business','Business / agriculture income'],['i_spouse','Spouse\'s income']],more:[['i_rent','Rent from property'],['i_dividends','Dividends / royalties'],['i_pension','Pension / annuity']],sub:[['Gross monthly income','gross']]},
+  {h:'Deductions',hint:'Amounts taken out before the money reaches you, such as on your payslip.',f:[['d_pf','Provident Fund (PF)'],['d_pension','Pension contribution (NPS etc.)'],['d_80c','Section 80C (monthly average)'],['d_80d','Section 80D health insurance']],sub:[['Total deductions','ded'],['Net monthly income','netInc',1]]}]},
+ {name:'Expenses',title:'Monthly spending',lead:'Your typical month, including loan EMIs.',vital:'Expenses',vsub:'spending and EMIs',groups:[
+  {h:'Living expenses',f:[['e_food','Household & food'],['e_rent','Rent / housing'],['e_utilities','Utilities & maintenance'],['e_children','Children\'s education'],['e_health','Health & medical'],['e_transport','Transport / fuel']],more:[['e_clothing','Clothing & personal'],['e_appliances','Appliance replacement'],['e_entertainment','Entertainment'],['e_travel','Travel & holidays'],['e_car_ins','Car insurance & maintenance'],['e_health_ins','Health insurance premium'],['e_other','Other expenses']],sub:[['Living expenses','expenses']]},
+  {h:'Loan EMIs',f:[['emi_home1','Home loan EMI'],['emi_car','Car loan EMI'],['emi_personal','Personal loan EMI']],more:[['emi_home2','Second home loan EMI'],['emi_edu','Education loan EMI'],['emi_other','Other EMI']],sub:[['Total EMIs','emis'],['Total monthly outflow','totalExp'],['Money left each month','surplus',1]]}]},
+ {name:'Assets',title:'What you own',lead:'Today\'s approximate value of everything you own.',vital:'Assets',vsub:'what you own',groups:[
+  {h:'Ready cash',hint:'Money you could use within days.',f:[['a_savings_cash','Savings account & cash'],['a_rd','Recurring deposits'],['a_stdf','Short-term debt funds']],sub:[['Ready cash total','subLiq']]},
+  {h:'Safe savings',f:[['a_ppf','PPF / EPF balance'],['a_fd','Fixed deposits'],['a_nsc','NSC / RBI bonds'],['a_li','Life insurance (surrender value)'],['a_primary_home','Home you live in']],sub:[['Safe savings total','subSaf']]},
+  {h:'Growth investments',f:[['a_mf','Equity mutual funds'],['a_stocks','Shares / stocks'],['a_gold','Gold & jewellery'],['a_realty','Investment property']],more:[['a_other','Other assets']],sub:[['Growth total','subGrw'],['Total assets','totalAssets',1]]}]},
+ {name:'Loans',title:'What you owe',lead:'Outstanding balances still to be repaid, not the EMIs.',vital:'Loans',vsub:'what you owe',groups:[
+  {h:'Short-term dues',f:[['l_cc','Credit card outstanding'],['l_personal','Personal loans'],['l_car_st','Car loan (under 3 years left)'],['l_tax','Tax dues']],sub:[['Short-term total','subST']]},
+  {h:'Long-term loans',f:[['l_home','Home loan balance'],['l_car_lt','Car loan (over 3 years left)'],['l_edu_lt','Education loan']],sub:[['Long-term total','subLT'],['Total loans','totalLiab',1]]}]}
+];
+const $=id=>document.getElementById(id);
+const KEY='fd_v4';
+let cur=0,D={};
 
-    <a class="cta" href="wealth_management.html">
-      <span class="cta-icon">📊</span>
-      Open My Scorecard
-    </a>
+/* ── Indian number helpers (from the original) ── */
+const comma=n=>Math.floor(Math.abs(n)).toLocaleString('en-IN');
+const num=v=>parseFloat(String(v||'').replace(/[^0-9.]/g,''))||0;
+function words(n){n=Math.round(Math.abs(n));if(!n)return'';
+ const o=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],t=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+ const two=x=>x<20?o[x]:t[Math.floor(x/10)]+(x%10?' '+o[x%10]:''),three=x=>!x?'':x<100?two(x):o[Math.floor(x/100)]+' Hundred'+(x%100?' '+two(x%100):'');
+ const p=[],c=Math.floor(n/1e7),l=Math.floor(n%1e7/1e5),th=Math.floor(n%1e5/1e3),r=n%1e3;
+ if(c)p.push(three(c)+' Crore');if(l)p.push(two(l)+' Lakh');if(th)p.push(two(th)+' Thousand');if(r)p.push(three(r));return'₹ '+p.join(' ');}
+function fmt(n){if(!isFinite(n))return'₹0';const a=Math.abs(n),s=n<0?'−':'';
+ if(a>=1e7)return s+'₹'+(a/1e7).toFixed(2)+' Cr';if(a>=1e5)return s+'₹'+(a/1e5).toFixed(2)+' L';return s+'₹'+comma(a);}
 
-    </div>
+/* ── Build the form ── */
+const field=([id,lab])=>`<div class="f"><label for="${id}">${lab}</label><div class="inp"><span>₹</span><input id="${id}" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div><div class="words" id="w_${id}"></div></div>`;
+$('panels').innerHTML=S.map((s,i)=>`<section class="panel" id="p${i}" hidden><h2>${s.title}</h2><p class="lead">${s.lead}</p>${s.groups.map(g=>`<div class="group"><h3>${g.h}</h3>${g.hint?`<p class="hint">${g.hint}</p>`:''}${g.f.map(field).join('')}${g.more?`<details class="more"><summary>Show ${g.more.length} more</summary>${g.more.map(field).join('')}</details>`:''}${g.sub.map(([l,k,key])=>`<div class="sub${key?' key':''}"><span>${l}</span><b data-k="${k}">₹0</b></div>`).join('')}</div>`).join('')}</section>`).join('');
+$('steps').innerHTML=S.map((s,i)=>`<button data-i="${i}">${s.name}</button>`).join('');
+$('vitals').innerHTML=S.map((s,i)=>`<div class="vital"><i>Step ${i+1}</i><b>${s.vital}</b><span>${s.vsub}</span></div>`).join('');
+const inputs=[...document.querySelectorAll('#panels input')];
+
+/* ── Calculations (unchanged from the original) ── */
+function calc(){const g=id=>num($(id).value);
+ const gross=g('i_salary')+g('i_bonus')+g('i_business')+g('i_spouse')+g('i_rent')+g('i_dividends')+g('i_pension');
+ const ded=g('d_pf')+g('d_pension')+g('d_80c')+g('d_80d'),netInc=gross-ded;
+ const expenses=['e_food','e_clothing','e_rent','e_utilities','e_children','e_health','e_transport','e_appliances','e_entertainment','e_travel','e_car_ins','e_health_ins','e_other'].reduce((a,k)=>a+g(k),0);
+ const emis=['emi_home1','emi_home2','emi_car','emi_personal','emi_edu','emi_other'].reduce((a,k)=>a+g(k),0);
+ const totalExp=expenses+emis,surplus=netInc-totalExp;
+ const subLiq=g('a_savings_cash')+g('a_rd')+g('a_stdf'),subSaf=g('a_ppf')+g('a_fd')+g('a_nsc')+g('a_li')+g('a_primary_home'),subGrw=g('a_gold')+g('a_stocks')+g('a_mf')+g('a_realty')+g('a_other');
+ const totalAssets=subLiq+subSaf+subGrw,subST=g('l_cc')+g('l_personal')+g('l_car_st')+g('l_tax'),subLT=g('l_home')+g('l_car_lt')+g('l_edu_lt');
+ const totalLiab=subST+subLT,netWorth=totalAssets-totalLiab,savRate=gross?surplus/gross*100:0,alRatio=totalLiab?totalAssets/totalLiab:null;
+ D={gross,ded,netInc,expenses,emis,totalExp,surplus,subLiq,subSaf,subGrw,totalAssets,subST,subLT,totalLiab,netWorth,savRate,alRatio};
+ document.querySelectorAll('[data-k]').forEach(b=>{const v=D[b.dataset.k];b.textContent=fmt(v);b.style.color=v<0?'var(--bad)':''});
+ const sc=score(D);$('miniNum').textContent=sc.pts;$('miniRing').style.strokeDashoffset=100.5*(1-sc.pts/100);$('miniRing').style.stroke=sc.color;
+ save();}
+
+/* ── Score: same four checks and points as the original ── */
+function parts(d){return[
+ {l:'Spending less than you earn',max:25,p:d.surplus>0?25:0,why:d.surplus>0?`You keep ${fmt(d.surplus)} a month.`:'Your spending and EMIs use up all your income.'},
+ {l:'Saving at least 20% of income',max:25,p:d.savRate>=20?25:d.savRate>0?10:0,why:`Your savings rate is ${d.savRate.toFixed(1)}%. Full points at 20% or more.`},
+ {l:'Owning more than you owe',max:25,p:d.netWorth>0?25:0,why:`Your net worth is ${fmt(d.netWorth)}.`},
+ {l:'Assets at least twice your loans',max:25,p:(d.alRatio===null||d.alRatio>=2)?25:d.alRatio>=1?12:0,why:d.alRatio===null?'You have no loans entered.':`Your assets cover your loans ${d.alRatio.toFixed(2)} times. Full points at 2 times.`}];}
+function score(d){const pts=parts(d).reduce((a,x)=>a+x.p,0);
+ if(pts>=90)return{pts,grade:'A+',color:'#2fd39c',label:'Excellent financial health',sub:'You\'re in great shape. Keep your habits and focus on growing your investments.'};
+ if(pts>=75)return{pts,grade:'A',color:'#2fd39c',label:'Very good financial health',sub:'Strong foundations, with one or two areas to fine-tune.'};
+ if(pts>=60)return{pts,grade:'B',color:'#7fb0ff',label:'Good, with room to improve',sub:'You\'re on the right track. A few changes can lift your score quickly.'};
+ if(pts>=40)return{pts,grade:'C',color:'#f5b04a',label:'Fair, needs attention',sub:'Some important gaps. The steps below show where to start.'};
+ return{pts,grade:'D',color:'#ff7389',label:'Needs urgent action',sub:'Your finances are under pressure. Start with the first step below.'};}
+
+/* ── Report ── */
+function report(){const d=D,sc=score(d),pp=parts(d);
+ $('scoreNum').textContent=sc.pts;$('ring').style.stroke=sc.color;$('ring').style.strokeDashoffset=540.4;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{$('ring').style.strokeDashoffset=540.4*(1-sc.pts/100)}));
+ const gr=$('grade');gr.textContent='Grade '+sc.grade;gr.style.background=sc.color;gr.style.color='#0b1829';
+ $('verdict').textContent=sc.label;$('verdictSub').textContent=sc.sub;$('emptyNote').hidden=d.gross>0;
+ $('pts').innerHTML=pp.map(x=>{const c=x.p===x.max?'var(--ok)':x.p?'var(--warn)':'var(--bad)';return`<div class="row"><span>${x.l}</span><b style="color:${c}">${x.p} / ${x.max}</b><div class="bar"><i style="width:${x.p/x.max*100}%;background:${c}"></i></div><small>${x.why}</small></div>`}).join('');
+ const kp=[['Net monthly income',d.netInc],['Monthly spending + EMIs',d.totalExp],['Money left each month',d.surplus],['Total assets',d.totalAssets],['Total loans',d.totalLiab],['Net worth',d.netWorth]];
+ $('kpis').innerHTML=kp.map(([l,v])=>`<div class="kpi"><span>${l}</span><b class="${v<0?'bad':''}">${fmt(v)}</b></div>`).join('');
+ const R=ratios(d);
+ $('ratios').innerHTML=R.map(r=>`<div class="ratio"><header><h3>${r.n}</h3><span class="v ${r.c}">${r.v}</span></header><span class="pill ${r.c}">${r.s}</span><p>Healthy: ${r.b}. ${r.m}</p><p style="font-size:13px">How it's worked out: ${r.f}</p></div>`).join('');
+ const todo=R.filter(r=>r.c==='bad'||r.c==='warn').map(r=>r.tip);
+ $('todo').innerHTML=(todo.length?todo:['Keep going. Review this check-up every six months and increase your SIPs as your income grows.']).map(t=>`<li>${t}</li>`).join('');}
+
+function ratios(d){const emiR=d.netInc>0?d.emis/d.netInc*100:null,liqM=d.totalExp>0?d.subLiq/d.totalExp:null,debtR=d.totalAssets>0?d.totalLiab/d.totalAssets*100:null,invR=d.totalAssets>0?d.subGrw/d.totalAssets*100:null,na={c:'info',s:'Not enough data'};
+ return[
+ Object.assign({n:'Savings rate',v:d.savRate.toFixed(1)+'%',f:'money left each month ÷ gross income',b:'20% or more',m:'The core wealth-building habit.',tip:'Raise your savings rate towards 20%: automate a SIP on salary day and trim one or two large expense heads.'},d.savRate>=20?{c:'ok',s:'On track'}:d.savRate>0?{c:'warn',s:'Below 20%'}:{c:'bad',s:'Not saving'}),
+ Object.assign({n:'EMI burden',v:emiR===null?'—':emiR.toFixed(1)+'%',f:'total EMIs ÷ net income',b:'40% or less',m:'High EMIs leave little room for surprises.',tip:'Bring EMIs under 40% of income: prepay the costliest loan first and avoid new loans for now.'},emiR===null?na:emiR<=40?{c:'ok',s:'Safe'}:{c:'bad',s:'Danger zone'}),
+ Object.assign({n:'Assets to loans',v:d.alRatio===null?'No loans':d.alRatio.toFixed(2)+'×',f:'total assets ÷ total loans',b:'2× or more',m:'How comfortably what you own covers what you owe.',tip:'Build assets faster than debt: route bonuses and increments into investments, not upgrades.'},d.alRatio===null?{c:'ok',s:'No debt'}:d.alRatio>=2?{c:'ok',s:'Healthy'}:d.alRatio>=1?{c:'warn',s:'Moderate'}:{c:'bad',s:'High risk'}),
+ Object.assign({n:'Debt ratio',v:debtR===null?'—':debtR.toFixed(1)+'%',f:'total loans ÷ total assets',b:'under 50%',m:'Lower means a stronger balance sheet.',tip:'Lower your debt ratio: clear credit card and personal loans first, as they cost the most.'},debtR===null?na:debtR<50?{c:'ok',s:'Healthy'}:debtR<70?{c:'warn',s:'Moderate'}:{c:'bad',s:'Risky'}),
+ Object.assign({n:'Emergency fund',v:liqM===null?'—':liqM.toFixed(1)+' months',f:'ready cash ÷ monthly spending + EMIs',b:'3 to 6 months',m:'Your safety net if income stops.',tip:'Build an emergency fund of 3 to 6 months of expenses in a savings account or liquid fund.'},liqM===null?na:liqM>=6?{c:'ok',s:'Excellent'}:liqM>=3?{c:'ok',s:'Adequate'}:{c:'warn',s:'Build it up'}),
+ Object.assign({n:'Investment share',v:invR===null?'—':invR.toFixed(1)+'%',f:'growth investments ÷ total assets',b:'40% or more',m:'Growth assets help wealth beat inflation.',tip:'Increase growth investments such as equity mutual funds, suited to your goals and time horizon.'},invR===null?na:invR>=40?{c:'ok',s:'Growth-focused'}:invR>=20?{c:'warn',s:'Moderate'}:{c:'bad',s:'Low'})];}
+
+/* ── Views ── */
+function show(v){['intro','form','report'].forEach(n=>$('v-'+n).hidden=n!==v);$('bottom').hidden=v!=='form';$('top').classList.toggle('intro',v==='intro');window.scrollTo(0,0);}
+function step(i){cur=i;show('form');S.forEach((s,j)=>$('p'+j).hidden=j!==i);
+ document.querySelectorAll('#steps button').forEach((b,j)=>{b.className=j===i?'on':j<i?'done':'';b.setAttribute('aria-current',j===i?'step':'false')});
+ $('prev').textContent=i?'Back':'Home';$('next').textContent=i<3?'Next: '+S[i+1].name:'See my score';}
+function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2200);}
+
+/* ── Inputs ── */
+function fill(el,n){el.value=n?comma(n):'';$('w_'+el.id).textContent=words(n);}
+inputs.forEach(el=>{el.addEventListener('input',()=>{const end=el.value.length-el.selectionStart;fill(el,num(el.value.replace(/\..*/,'')));const p=Math.max(0,el.value.length-end);try{el.setSelectionRange(p,p)}catch(e){}calc()});
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const n=inputs.filter(x=>x.offsetParent)[inputs.filter(x=>x.offsetParent).indexOf(el)+1];n?n.focus():el.blur()}});});
+
+/* ── Save / load (same storage key as the original) ── */
+function save(){try{const o={};inputs.forEach(el=>o[el.id]=String(num(el.value)));localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('fd_v3')||'{}');inputs.forEach(el=>fill(el,num(o[el.id])))}catch(e){}calc();$('resume').hidden=!(D.gross>0);}
+
+/* ── Copy summary ── */
+function summaryText(){const sc=score(D);return[`My Financial Health Score: ${sc.pts}/100 (Grade ${sc.grade}) – ${sc.label}`,'',...parts(D).map(x=>`• ${x.l}: ${x.p}/${x.max}`),'',...ratios(D).map(r=>`${r.n}: ${r.v} (${r.s}; healthy ${r.b})`),'',`Net worth: ${fmt(D.netWorth)}  |  Money left each month: ${fmt(D.surplus)}`,'','Checked with the Finance Doctor Financial Scorecard'].join('\n');}
+$('copy').onclick=()=>{const t=summaryText();const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();toast(ok?'Summary copied. Paste it into WhatsApp or notes.':'Copy not allowed here. Take a screenshot instead.')};
+ try{navigator.clipboard.writeText(t).then(()=>toast('Summary copied. Paste it into WhatsApp or notes.'),fb)}catch(e){fb()}};
+
+/* ── Events ── */
+$('start').onclick=()=>step(0);
+const toReport=()=>{report();show('report');document.querySelectorAll('#steps button').forEach(b=>b.className='done')};
+$('resume').onclick=toReport;
+$('home').onclick=()=>show('intro');
+$('steps').onclick=e=>{const b=e.target.closest('button');if(b)step(+b.dataset.i)};
+$('prev').onclick=()=>cur?step(cur-1):show('intro');
+$('next').onclick=()=>{if(cur<3)step(cur+1);else toReport()};
+$('edit').onclick=()=>step(0);
+$('reset').onclick=()=>{$('modal').hidden=false;$('mNo').focus()};
+$('mNo').onclick=()=>$('modal').hidden=true;
+$('mYes').onclick=()=>{try{localStorage.removeItem(KEY);localStorage.removeItem('fd_v3')}catch(e){}inputs.forEach(el=>fill(el,0));calc();$('modal').hidden=true;$('resume').hidden=true;show('intro');toast('All answers cleared.')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').hidden=true});
+load();
+}
+</script>
 </body>
 </html>
