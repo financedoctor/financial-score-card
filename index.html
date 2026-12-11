@@ -348,7 +348,7 @@ body{background:#fff;font-size:12px}
       <span class="tag">Sample report</span>
       <div class="head">
         <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" style="stroke:var(--track)" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="#1f6fd1" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="73.9" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-family="Inter,sans-serif" font-size="24" font-weight="700" style="fill:var(--ink)">72</text></svg>
-        <div><small>Financial health score</small><b>Good, with room to improve</b><span class="grade" style="background:#1f6fd1">Grade B</span></div>
+        <div><small>Financial health score</small><b>Good, with room to improve</b><span class="grade" style="background:#1f6fd1">On track</span></div>
       </div>
       <div class="mrow"><span>Savings rate</span><b class="num">18.0%</b><span class="chip warn">Below 20%</span></div>
       <div class="mrow"><span>EMI burden</span><b class="num">32.5%</b><span class="chip ok">Safe</span></div>
@@ -381,7 +381,7 @@ body{background:#fff;font-size:12px}
     <div class="rmain">
       <div class="gauge"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="none" style="stroke:var(--track)" stroke-width="16"/><circle id="ring" cx="100" cy="100" r="86" fill="none" stroke="#1f6fd1" stroke-width="16" stroke-linecap="round" stroke-dasharray="540.4" stroke-dashoffset="540.4" transform="rotate(-90 100 100)"/></svg>
         <div class="n"><b id="scoreNum">0</b><small>out of 100</small></div></div>
-      <div><span class="grade" id="grade">Grade —</span><h1 id="verdict">Financial health report</h1><p id="verdictSub"></p></div>
+      <div><span class="grade" id="grade">—</span><h1 id="verdict">Financial health report</h1><p id="verdictSub"></p></div>
     </div>
   </section>
   <div id="emptyNote" class="notice" hidden>You haven't entered any income yet, so this score isn't meaningful. Use <b>Edit answers</b> and fill in at least the Income and Expenses steps.</div>
@@ -475,18 +475,18 @@ function parts(d){return[
  {l:'Owning more than you owe',max:25,p:d.netWorth>0?25:0,why:`Your net worth is ${fmt(d.netWorth)}.`},
  {l:'Assets at least twice your loans',max:25,p:(d.alRatio===null||d.alRatio>=2)?25:d.alRatio>=1?12:0,why:d.alRatio===null?'You have no loans entered.':`Your assets cover your loans ${d.alRatio.toFixed(2)} times. Full points at 2 times.`}];}
 function score(d){const pts=parts(d).reduce((a,x)=>a+x.p,0);
- if(pts>=90)return{pts,grade:'A+',color:'#0f8a5f',label:'Excellent financial health',sub:'You\'re in great shape. Keep your habits and focus on growing your investments.'};
- if(pts>=75)return{pts,grade:'A',color:'#0f8a5f',label:'Very good financial health',sub:'Strong foundations, with one or two areas to fine-tune.'};
- if(pts>=60)return{pts,grade:'B',color:'#1f6fd1',label:'Good, with room to improve',sub:'You\'re on the right track. A few changes can lift your score quickly.'};
- if(pts>=40)return{pts,grade:'C',color:'#c27a00',label:'Fair, needs attention',sub:'Some important gaps. The steps below show where to start.'};
- return{pts,grade:'D',color:'#c2334d',label:'Needs urgent action',sub:'Your finances are under pressure. Start with the first step below.'};}
+ if(pts>=90)return{pts,grade:'Excellent',color:'#0f8a5f',label:'Excellent financial health',sub:'You\'re in great shape. Keep your habits and focus on growing your investments.'};
+ if(pts>=75)return{pts,grade:'Strong',color:'#0f8a5f',label:'Very good financial health',sub:'Strong foundations, with one or two areas to fine-tune.'};
+ if(pts>=60)return{pts,grade:'On track',color:'#1f6fd1',label:'Good, with room to improve',sub:'You\'re on the right track. A few changes can lift your score quickly.'};
+ if(pts>=40)return{pts,grade:'Needs attention',color:'#c27a00',label:'Fair, needs attention',sub:'Some important gaps. The steps below show where to start.'};
+ return{pts,grade:'Needs urgent attention',color:'#c2334d',label:'Needs urgent action',sub:'Your finances are under pressure. Start with the first step below.'};}
 
 
 /* ── Report ── */
 function report(){const d=D,sc=score(d),pp=parts(d);
  $('scoreNum').textContent=sc.pts;$('ring').style.stroke=sc.color;$('ring').style.strokeDashoffset=540.4;
  requestAnimationFrame(()=>requestAnimationFrame(()=>{$('ring').style.strokeDashoffset=540.4*(1-sc.pts/100)}));
- const gr=$('grade');gr.textContent='Grade '+sc.grade;gr.style.background=sc.color;
+ const gr=$('grade');gr.textContent=sc.grade;gr.style.background=sc.color;
  $('verdict').textContent=sc.label;$('verdictSub').textContent=sc.sub;
  $('pdate').textContent=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
  $('emptyNote').hidden=d.gross>0;
@@ -530,7 +530,7 @@ function save(){try{const o={i_bonus_unit:bonusUnit};inputs.forEach(el=>o[el.id]
 function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('fd_v3')||'{}');inputs.forEach(el=>fill(el,num(o[el.id])));setUnit(o.i_bonus_unit||(num(o.i_bonus)>0?'m':'y'))}catch(e){setUnit('y')}calc();$('resume').hidden=!(D.gross>0);}
 
 /* ── PDF and copy ── */
-function summaryText(){const sc=score(D);return[`My Financial Health Score: ${sc.pts}/100 (Grade ${sc.grade}) – ${sc.label}`,'',...parts(D).map(x=>`• ${x.l}: ${x.p}/${x.max}`),'',...ratios(D).map(r=>`${r.n}: ${r.v} (${r.s}; healthy ${r.b})`),'',`Net worth: ${fmt(D.netWorth)}  |  Money left each month: ${fmt(D.surplus)}`,'','Checked with the Finance Doctor Financial Scorecard'].join('\n');}
+function summaryText(){const sc=score(D);return[`My Financial Health Score: ${sc.pts}/100 – ${sc.label}`,'',...parts(D).map(x=>`• ${x.l}: ${x.p}/${x.max}`),'',...ratios(D).map(r=>`${r.n}: ${r.v} (${r.s}; healthy ${r.b})`),'',`Net worth: ${fmt(D.netWorth)}  |  Money left each month: ${fmt(D.surplus)}`,'','Checked with the Finance Doctor Financial Scorecard'].join('\n');}
 $('pdf').onclick=()=>{$('ring').style.transition='none';$('ring').style.strokeDashoffset=540.4*(1-score(D).pts/100);const t=document.title;document.title='Financial-Health-Report-'+new Date().toLocaleDateString('en-IN').replace(/\//g,'-');try{window.print()}catch(e){toast('Printing is not available here. Take a screenshot instead.')}setTimeout(()=>{document.title=t;$('ring').style.transition=''},1500)};
 $('copy').onclick=()=>{const t=summaryText(),msg='Summary copied. Paste it into WhatsApp or notes.';const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();toast(ok?msg:'Copy not allowed here. Take a screenshot instead.')};
  try{navigator.clipboard.writeText(t).then(()=>toast(msg),fb)}catch(e){fb()}};
