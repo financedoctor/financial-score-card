@@ -301,6 +301,22 @@ details.more[open] summary::before{transform:rotate(-135deg) translate(-1px,-1px
 .tact{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:24px 0 28px}
 .thanks .foot{text-align:left;margin-top:8px;padding-top:0;border-top:0}
 @media(max-width:600px){.tact .btn{flex:1 1 100%}}
+
+/* small 3D objects */
+.o3{display:block;pointer-events:none}
+.no3d .o3,.no3d-obj .o3{display:none!important}
+.how{padding-bottom:20px}
+.how div{position:relative}
+.ohow{position:absolute;top:4px;right:4px;width:72px;height:72px}
+.ophead{float:right;width:92px;height:92px;margin:-14px -10px 0 8px}
+.phead p{clear:right}
+.trust{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:12px 20px 12px 8px;margin:0 0 64px}
+.no3d .trust,.no3d-obj .trust{padding-left:20px}
+.otrust{width:80px;height:80px;flex:none}
+.trust{flex-direction:row!important}.trust .tt{display:block;flex:1;min-width:0}.trust .tt b{display:block;font-size:16px;color:var(--ink)}.trust .tt span{display:block;color:var(--muted);margin-top:2px;font-size:14px}
+.rhead{position:relative}
+.oshower{position:absolute;inset:0;width:100%;height:100%;z-index:3}
+@media print{.o3{display:none!important}}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;z-index:40;max-width:90vw}
 .modal{position:fixed;inset:0;background:rgba(13,27,62,.5);z-index:50;display:grid;place-items:center;padding:16px}
 .modal>div{background:var(--card);width:100%;max-width:420px;border-radius:12px;padding:24px;box-shadow:0 24px 48px rgba(13,27,62,.25)}
@@ -448,7 +464,8 @@ body{background:#fff;font-size:12px}
       </div><p class="example">Example report. Drag the ring to turn it.</p>
     </div>
   </div></section>
-  <div class="wrap"><div class="how" id="how"></div></div>
+  <div class="wrap"><div class="how" id="how"></div>
+  <div class="trust"><canvas class="o3 otrust" data-o="shield" aria-hidden="true"></canvas><span class="tt"><b>Private by design</b><span>Your numbers are worked out on this device and are never sent anywhere. Only you can see your report.</span></span></div></div>
 </main>
 
 <!-- FORM -->
@@ -553,9 +570,9 @@ function fmt(n){if(!isFinite(n))return'₹0';const a=Math.abs(n),s=n<0?'−':'';
 let bonusUnit='y';
 const monthly=id=>/^(i_|d_|e_|emi_)/.test(id);
 const field=([id,lab])=>`<div class="f"><label for="${id}">${lab}</label><div class="inp"><span>₹</span><input id="${id}" type="text" inputmode="numeric" autocomplete="off" placeholder="${id==='i_salary'?'40,000':'0'}">${id==='i_bonus'?`<span class="seg" role="group" aria-label="Bonus is"><button type="button" data-u="m">Monthly</button><button type="button" data-u="y">Yearly</button></span>`:monthly(id)?'<em class="per">/month</em>':''}</div><div class="words" id="w_${id}"></div></div>`;
-$('panels').innerHTML=S.map((s,i)=>`<section class="panel" id="p${i}" hidden><div class="phead"><small>Step ${i+1} of 4</small><h2>${s.title}</h2><p>${s.lead}</p></div>${s.groups.map(g=>`<div class="group"><h3>${g.h}</h3>${g.hint?`<p class="hint">${g.hint}</p>`:''}<div class="fields">${g.f.map(field).join('')}</div>${g.more?`<details class="more"><summary>${g.more.length} more fields</summary><div class="fields">${g.more.map(field).join('')}</div></details>`:''}<div class="totals">${g.sub.map(([l,k,key])=>`<div class="sub${key?' key':''}"><span>${l}</span><b data-k="${k}">₹0</b></div>`).join('')}</div></div>`).join('')}</section>`).join('');
+$('panels').innerHTML=S.map((s,i)=>`<section class="panel" id="p${i}" hidden><div class="phead"><canvas class="o3 ophead" data-o="${['coins','card','house','scales'][i]}" aria-hidden="true"></canvas><small>Step ${i+1} of 4</small><h2>${s.title}</h2><p>${s.lead}</p></div>${s.groups.map(g=>`<div class="group"><h3>${g.h}</h3>${g.hint?`<p class="hint">${g.hint}</p>`:''}<div class="fields">${g.f.map(field).join('')}</div>${g.more?`<details class="more"><summary>${g.more.length} more fields</summary><div class="fields">${g.more.map(field).join('')}</div></details>`:''}<div class="totals">${g.sub.map(([l,k,key])=>`<div class="sub${key?' key':''}"><span>${l}</span><b data-k="${k}">₹0</b></div>`).join('')}</div></div>`).join('')}</section>`).join('');
 $('steps').innerHTML=S.map((s,i)=>`<button data-i="${i}"><small>Step ${i+1}</small>${s.name}</button>`).join('');
-$('how').innerHTML=S.map((s,i)=>`<div><span>${i+1}</span><b>${s.vital}</b><p>${s.vsub[0].toUpperCase()+s.vsub.slice(1)}</p></div>`).join('');
+$('how').innerHTML=S.map((s,i)=>`<div><canvas class="o3 ohow" data-o="${['coins','card','house','scales'][i]}" data-d="${i*140}" aria-hidden="true"></canvas><span>${i+1}</span><b>${s.vital}</b><p>${s.vsub[0].toUpperCase()+s.vsub.slice(1)}</p></div>`).join('');
 const inputs=[...document.querySelectorAll('#panels input')];
 
 /* ── Calculations (unchanged from the original) ── */
@@ -708,7 +725,7 @@ const Ring3D=(()=>{
    for(let k=0;k<pr.length;k++){const A=pr[k],B=pr[(k+1)%pr.length];v.push(...C,(rc+A[0])*c,(rc+A[0])*s,A[1],nx,ny,0,(rc+B[0])*c,(rc+B[0])*s,B[1],nx,ny,0)}};
   cap(a0,-1);cap(a1,1);return new Float32Array(v);}
  const hex=h=>{h=h.replace('#','');return[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255)};
- return function(canvas,o){
+ const R3=function(canvas,o){
   let gl=null;try{gl=canvas.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true})||canvas.getContext('experimental-webgl')}catch(e){}
   if(!gl)return null;
   const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s};
@@ -740,6 +757,7 @@ const Ring3D=(()=>{
     gl.uniformMatrix4fv(U.M,false,m4.mul(G,L));gl.uniform3fv(U.col,hex(m.col));gl.uniform1f(U.gloss,m.gloss);gl.uniform1f(U.glow,m.track?0:st.glow[m.i]);
     gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(an);gl.vertexAttribPointer(an,3,gl.FLOAT,false,24,12);gl.drawArrays(gl.TRIANGLES,0,m.n)})}
   return{st,draw,set(o){Object.assign(st,o);build()},canvas}};
+ R3.lib={VS,FS,m4,hex};return R3;
 })();
 
 /* ── 3D scenes: home (example score), steps (progress), report (your score assembling) ── */
@@ -786,6 +804,115 @@ const Ring3D=(()=>{
   requestAnimationFrame(loop)};
  requestAnimationFrame(loop);
  let seen=false;try{seen=sessionStorage.getItem('fd_splash')==='1'}catch(e){}if(seen)window._r3.intro();else if(spl)assemble(spl,performance.now()+250);
+ }}
+
+/* ── Obj3D: small solid objects (coins, card, house, scales, shield) that share one WebGL context and are copied into 2D canvases ── */
+{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const L=typeof Ring3D==='function'&&Ring3D.lib;
+ const gc=document.createElement('canvas');gc.width=gc.height=8;
+ let gl=null,pr=null;
+ if(L)try{gl=gc.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:true})}catch(e){}
+ if(gl){const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s};pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,L.VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,L.FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))pr=null}
+ if(!pr)document.documentElement.classList.add('no3d-obj');
+ else{
+ const {m4,hex}=L,mul=(...a)=>a.reduce((x,y)=>m4.mul(x,y)),T=m4.tr,PI=Math.PI;
+ const scy=a=>[1,0,0,0,0,a,0,0,0,0,1,0,0,0,0,1];
+ const eb=k=>{k=Math.max(0,Math.min(1,k));const c=1.5;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2)};
+ const eo=k=>{k=Math.max(0,Math.min(1,k));return 1-Math.pow(1-k,3)};
+ gl.useProgram(pr);const U={};['M','V','P','col','rim','gloss','glow'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+ const ap=gl.getAttribLocation(pr,'p'),an=gl.getAttribLocation(pr,'n');
+ gl.enable(gl.DEPTH_TEST);gl.enable(gl.SCISSOR_TEST);gl.enableVertexAttribArray(ap);gl.enableVertexAttribArray(an);
+ const buf=v=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);return{b,n:v.length/6}};
+ const nrm=(x,y,z)=>{const l=Math.hypot(x,y,z)||1;return[x/l,y/l,z/l]};
+ const arc=(cx,cz,r,a0,a1,n=6)=>Array.from({length:n+1},(_,i)=>{const a=a0+(a1-a0)*i/n;return[cx+r*Math.cos(a),cz+r*Math.sin(a)]});
+ /* lathe: revolve an [r,z] outline around the z axis; soft joins get smooth normals, sharp ones stay crisp */
+ function lathe(P,seg=48){const v=[],sn=[];
+  for(let k=0;k<P.length-1;k++){const dr=P[k+1][0]-P[k][0],dz=P[k+1][1]-P[k][1],l=Math.hypot(dr,dz)||1;sn.push([-dz/l,dr/l])}
+  const sm=(a,b)=>{if(!b||a[0]*b[0]+a[1]*b[1]<.55)return a;const x=a[0]+b[0],y=a[1]+b[1],l=Math.hypot(x,y);return[x/l,y/l]};
+  for(let k=0;k<P.length-1;k++){const A=P[k],B=P[k+1],nA=sm(sn[k],sn[k-1]),nB=sm(sn[k],sn[k+1]);if(!A[0]&&!B[0])continue;
+   for(let j=0;j<seg;j++){const a0=j/seg*2*PI,a1=(j+1)/seg*2*PI,c0=Math.cos(a0),s0=Math.sin(a0),c1=Math.cos(a1),s1=Math.sin(a1);
+    const q=(p,n,c,s)=>[p[0]*c,p[0]*s,p[1],n[0]*c,n[0]*s,n[1]];
+    const p00=q(A,nA,c0,s0),p01=q(A,nA,c1,s1),p10=q(B,nB,c0,s0),p11=q(B,nB,c1,s1);v.push(...p00,...p10,...p11,...p00,...p11,...p01)}}
+  return buf(v)}
+ const sym=top=>top.concat(top.slice(0,-1).reverse().map(([r,z])=>[r,-z]));
+ const cyl=(r,h,e=Math.min(r,h/2)*.45)=>lathe([[0,h/2],...arc(r-e,h/2-e,e,PI/2,0,4),...arc(r-e,-h/2+e,e,0,-PI/2,4),[0,-h/2]],32);
+ /* rounded polygon outline, then a bevelled extrusion along z (outline must be convex and counter-clockwise) */
+ function rpoly(pts,r,st=5){const o=[],n=pts.length;for(let i=0;i<n;i++){const P=pts[i],A=pts[(i+n-1)%n],B=pts[(i+1)%n];
+   const da=Math.hypot(A[0]-P[0],A[1]-P[1]),db=Math.hypot(B[0]-P[0],B[1]-P[1]),rr=Math.min(r,da/2.2,db/2.2);
+   const p1=[P[0]+(A[0]-P[0])/da*rr,P[1]+(A[1]-P[1])/da*rr],p2=[P[0]+(B[0]-P[0])/db*rr,P[1]+(B[1]-P[1])/db*rr];
+   for(let k=0;k<=st;k++){const t=k/st,u=1-t;o.push([u*u*p1[0]+2*u*t*P[0]+t*t*p2[0],u*u*p1[1]+2*u*t*P[1]+t*t*p2[1]])}}return o}
+ const rrect=(w,h,r)=>rpoly([[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]],r);
+ function extrude(S,d,b){const n=S.length,cx=S.reduce((a,p)=>a+p[0],0)/n,cy=S.reduce((a,p)=>a+p[1],0)/n,v=[],h=d/2,en=[];
+  for(let i=0;i<n;i++){const A=S[i],B=S[(i+1)%n],dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1;en.push([dy/l,-dx/l])}
+  const vn=S.map((_,i)=>{const a=en[(i+n-1)%n],c=en[i],x=a[0]+c[0],y=a[1]+c[1],l=Math.hypot(x,y)||1;return[x/l,y/l]});
+  const I=S.map((p,i)=>[p[0]-vn[i][0]*b,p[1]-vn[i][1]*b]);
+  const quad=(a,b2,c,e)=>v.push(...a,...b2,...c,...a,...c,...e),V=(p,z,nn)=>[p[0],p[1],z,...nn];
+  for(const s of[1,-1]){for(let i=0;i<n;i++){const j=(i+1)%n;v.push(cx,cy,h*s,0,0,s,I[i][0],I[i][1],h*s,0,0,s,I[j][0],I[j][1],h*s,0,0,s)}
+   for(let i=0;i<n;i++){const j=(i+1)%n;quad(V(I[i],h*s,nrm(vn[i][0]*.5,vn[i][1]*.5,s)),V(S[i],(h-b)*s,nrm(vn[i][0],vn[i][1],.3*s)),V(S[j],(h-b)*s,nrm(vn[j][0],vn[j][1],.3*s)),V(I[j],h*s,nrm(vn[j][0]*.5,vn[j][1]*.5,s)))}}
+  for(let i=0;i<n;i++){const j=(i+1)%n;quad(V(S[i],h-b,[...vn[i],0]),V(S[i],-h+b,[...vn[i],0]),V(S[j],-h+b,[...vn[j],0]),V(S[j],h-b,[...vn[j],0]))}
+  return buf(v)}
+ /* meshes, built once on first use */
+ const G={};const mesh=(k,f)=>G[k]||(G[k]=f());
+ const COIN=()=>mesh('coin',()=>lathe(sym([[0,.07],[.48,.07],[.51,.095],[.58,.095],[.61,.07],[.8,.07],[.83,.1],...arc(.92,.03,.07,PI/2,0,5),[.99,0]])));
+ const SHIELD=[[0,-1],[.45,-.68],[.72,-.25],[.82,.25],[.82,.78],[.4,.86],[0,.92],[-.4,.86],[-.82,.78],[-.82,.25],[-.72,-.25],[-.45,-.68]];
+ const pal=()=>{const dk=document.documentElement.dataset.theme==='dark';return{gold:'#e5b443',navy:dk?'#3d6fd0':'#0b3290',sky:'#7ad2f6',wall:dk?'#d6e2f5':'#e8eff9',white:'#ffffff',rim:dk?'#7ad2f6':'#bfe8fb'}};
+ const sway=(t,a,f=.0007)=>RM?0:Math.sin(t*f)*a;
+ const K={
+  coins(t,k,P){const o=[],g=mul(T(0,sway(t,.04,.0011),0),m4.rx(.5),m4.ry(sway(t,.3)));
+   for(let i=0;i<6;i++){const kk=k-i*130;if(kk<0)continue;const e=eb(kk/520),y=-.42+i*.125+(1-e)*2.6;
+    o.push([COIN(),mul(g,T([0,.05,-.04,.06,-.03,.02][i],y,[0,-.03,.04,0,.03,-.02][i]),m4.rx(-PI/2),m4.rz(i*1.3),m4.sc(.66)),P.gold,1])}
+   return o},
+  card(t,k,P){const e=eb(k/760),g=mul(T(0,sway(t,.05,.001),(e-1)*2.5),m4.rx(-.32+sway(t,.05,.0009)),m4.ry(-.5+(1-e)*2.6+sway(t,.25)),m4.rz(.06),m4.sc(.92));
+   return[[mesh('card',()=>extrude(rrect(1.6,1.02,.12),.08,.025)),g,P.navy,.8],
+    [mesh('chip',()=>extrude(rrect(.3,.24,.05),.04,.012)),mul(g,T(-.45,.1,.05)),P.gold,1],
+    [mesh('stripe',()=>extrude(rrect(1.12,.1,.04),.03,.01)),mul(g,T(-.02,-.26,.045)),P.sky,.8],
+    [mesh('dot',()=>extrude(rrect(.2,.2,.1),.03,.01)),mul(g,T(.5,.18,.045)),P.sky,.8],
+    [mesh('dot',null),mul(g,T(.62,.18,.046)),P.gold,.9]]},
+  house(t,k,P){const e1=eo(k/500),e2=eb((k-380)/620),e3=eb((k-800)/420),g=mul(T(0,-.05+sway(t,.03,.0011),0),m4.rx(.3),m4.ry(-.62+sway(t,.28)),m4.sc(.95)),o=[];
+   if(k<0)return o;
+   o.push([mesh('body',()=>extrude(rrect(1.2,.85,.05),1,.04)),mul(g,T(0,-.775,0),scy(Math.max(.001,e1)),T(0,.425,0)),P.wall,.5]);
+   if(k>380){const ry=(1-e2)*1.8;o.push([mesh('roof',()=>extrude(rpoly([[-.8,0],[.8,0],[0,.62]],.07),1.14,.04)),mul(g,T(0,.06+ry,0)),P.navy,.9]);
+    o.push([mesh('chim',()=>extrude(rrect(.16,.3,.03),.16,.03)),mul(g,T(.38,.42+ry,-.22)),P.navy,.9])}
+   if(k>800){const s3=Math.max(.001,e3),f=m=>mul(g,m,m4.sc(s3));
+    o.push([mesh('door',()=>extrude(rrect(.28,.42,.05),.05,.012)),f(T(0,-.56,.5)),P.sky,.8],[mesh('win',()=>extrude(rrect(.24,.22,.04),.05,.012)),f(T(-.35,-.26,.5)),P.sky,.8],[mesh('win',null),f(T(.35,-.26,.5)),P.sky,.8])}
+   return o},
+  scales(t,k,P){const g=mul(T(0,.05,0),m4.rx(.2),m4.ry(sway(t,.4)),m4.sc(.74)),th=RM?0:.5*Math.exp(-Math.max(0,k)/650)*Math.sin(Math.max(0,k)/190+1.3)+sway(t,.04,.0013),ex=.82*Math.cos(th),ey=.82*Math.sin(th),up=m4.rx(-PI/2),a=eo(k/400);
+   if(k<0)return[];
+   const o=[[mesh('base',()=>cyl(.5,.1)),mul(g,T(0,-.95,0),up,m4.sc(a)),P.navy,.8],[mesh('pole',()=>cyl(.05,1.6)),mul(g,T(0,-.15,0),up),P.navy,.8],[mesh('knob',()=>cyl(.1,.1,.05)),mul(g,T(0,.7,0),up),P.gold,1],
+    [mesh('beam',()=>extrude(rrect(1.76,.08,.035),.08,.02)),mul(g,T(0,.62,0),m4.rz(th)),P.navy,.8]];
+   for(const sg of[1,-1]){const x=sg*ex,y=.62+sg*ey;o.push([mesh('str',()=>cyl(.014,.56,.006)),mul(g,T(x,y-.28,0),up),P.navy,.6],[mesh('pan',()=>cyl(.34,.06,.025)),mul(g,T(x,y-.57,0),up),P.gold,1])}
+   o.push([COIN(),mul(g,T(-ex+.02,.62-ey-.49,0),up,m4.sc(.22)),P.gold,1]);
+   return o},
+  shield(t,k,P){const e=eb(k/950),g=mul(T(0,sway(t,.05,.0012),0),m4.ry((1-e)*-2*PI+sway(t,.35)),m4.rx(.1),m4.sc(.8*Math.max(.001,eo(k/500))));
+   if(k<0)return[];
+   const ck=(len,ang,mk)=>mesh(mk,()=>extrude(rrect(len,.16,.075),.1,.02)),vx=-.1,vy=-.26,arm=(len,ang)=>mul(g,T(vx+Math.cos(ang)*(len/2-.08),vy+Math.sin(ang)*(len/2-.08),.2),m4.rz(ang));
+   return[[mesh('sh',()=>extrude(rpoly(SHIELD,.08),.24,.05)),g,P.navy,.9],[mesh('sh2',()=>extrude(rpoly(SHIELD.map(([x,y])=>[x*.76,y*.76+.03]),.06),.1,.03)),mul(g,T(0,0,.1)),P.sky,.8],
+    [ck(.42,0,'ck1'),arm(.42,PI*.75),P.white,.6],[ck(.78,0,'ck2'),arm(.78,PI*.28),P.white,.6]]},
+  shower(t,k,P,s,asp){if(k<0)return[];if(k>3600){s.done=true;return[]}
+   const H=2*s.dist*Math.tan(s.fov/2),W=H*asp,o=[];
+   s.coins.forEach(c=>{const kk=(k-c.d)/1000;if(kk<0)return;const y=H/2+.6-c.v*kk-3.4*kk*kk;if(y<-H/2-.8)return;
+    o.push([COIN(),mul(T(c.x*W/2,y,c.z),m4.rx(c.a+kk*c.sa),m4.ry(c.b+kk*c.sb),m4.sc(.17)),P.gold,1])});return o}};
+ const scenes=[];
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const s=scenes.find(x=>x.c===e.target);if(!s)return;if(e.isIntersecting&&!s.vis&&!s.manual)s.t0=performance.now()+s.delay;s.vis=e.isIntersecting}),{threshold:.15});
+ const add=(c,o)=>{const s=Object.assign({c,type:c.dataset.o,ctx:c.getContext('2d'),vis:false,t0:0,delay:+(c.dataset.d||0),dist:4,fov:.5},o);scenes.push(s);io.observe(c);return s};
+ function render(s,t){const r=s.c.getBoundingClientRect(),d=Math.min(s.dpr||2,window.devicePixelRatio||1),w=Math.round(r.width*d),h=Math.round(r.height*d);if(!w||!h)return;
+  if(s.c.width!==w||s.c.height!==h){s.c.width=w;s.c.height=h}
+  if(gc.width<w||gc.height<h){gc.width=Math.max(gc.width,w);gc.height=Math.max(gc.height,h)}
+  gl.viewport(0,0,w,h);gl.scissor(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const P=pal(),k=RM&&!s.manual?1e5:t-s.t0,list=K[s.type](t,k,P,s,w/h);
+  gl.uniformMatrix4fv(U.P,false,m4.per(s.fov,w/h,.1,40));gl.uniformMatrix4fv(U.V,false,T(0,0,-s.dist));gl.uniform3fv(U.rim,hex(P.rim));gl.uniform1f(U.glow,0);
+  list.forEach(([m,M,col,g])=>{gl.uniformMatrix4fv(U.M,false,M);gl.uniform3fv(U.col,hex(col));gl.uniform1f(U.gloss,g);gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.vertexAttribPointer(ap,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(an,3,gl.FLOAT,false,24,12);gl.drawArrays(gl.TRIANGLES,0,m.n)});
+  s.ctx.clearRect(0,0,w,h);s.ctx.drawImage(gc,0,gc.height-h,w,h,0,0,w,h)}
+ document.querySelectorAll('canvas.o3[data-o]').forEach(c=>add(c));
+ /* a short shower of coins over the score header when the score is 75 or more */
+ const rh=document.querySelector('.rhead');let shw=null;
+ if(rh&&!RM){const c=document.createElement('canvas');c.className='o3 oshower';c.setAttribute('aria-hidden','true');rh.appendChild(c);shw=add(c,{type:'shower',manual:true,done:true,dist:10,fov:.5,dpr:1.5,coins:[]})}
+ const oRep=report;
+ report=()=>{oRep();if(!shw)return;const sc=score(D).pts;if(sc<75){shw.done=true;return}
+  shw.coins=Array.from({length:sc>=90?22:14},()=>({x:Math.random()*1.9-.95,z:Math.random()*2-1,v:Math.random()*1.2,d:Math.random()*900,a:Math.random()*6,b:Math.random()*6,sa:(Math.random()*2-1)*9,sb:(Math.random()*2-1)*7}));
+  shw.t0=performance.now()+1150;shw.done=false};
+ const loop=t=>{if(!document.hidden)scenes.forEach(s=>{if(s.vis&&!s.done&&s.c.offsetParent)render(s,t);else if(s.done&&s.manual&&!s.cleared){s.ctx.clearRect(0,0,s.c.width,s.c.height);s.cleared=1}if(!s.done)s.cleared=0});requestAnimationFrame(loop)};
+ requestAnimationFrame(loop);
  }}
 
 {const sp=$('splash');let seen=false;try{seen=sessionStorage.getItem('fd_splash')==='1'}catch(e){}
